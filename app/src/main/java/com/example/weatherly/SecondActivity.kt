@@ -16,8 +16,10 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.content.res.ResourcesCompat
 import org.osmdroid.config.Configuration
+import org.osmdroid.tileprovider.tilesource.XYTileSource
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
+import org.osmdroid.views.overlay.CopyrightOverlay
 import org.osmdroid.views.overlay.Marker
 import java.io.File
 import java.text.SimpleDateFormat
@@ -117,7 +119,15 @@ class SecondActivity : AppCompatActivity() {
             applicationContext,
             androidx.preference.PreferenceManager.getDefaultSharedPreferences(applicationContext)
         )
+        Configuration.getInstance().userAgentValue = "Weatherly/1.0 (github.com/ettorepiomerigelli/Weatherly)"
         map = findViewById(R.id.mapView)
+        map.setTileSource(
+            XYTileSource(
+                "OSM", 0, 19, 256, ".png",
+                arrayOf("https://tile.openstreetmap.org/"),
+                "© OpenStreetMap contributors"
+            )
+        )
         map.setMultiTouchControls(true)
     }
 
@@ -132,6 +142,7 @@ class SecondActivity : AppCompatActivity() {
         }
         map.overlays.clear()
         map.overlays.add(marker)
+        map.overlays.add(CopyrightOverlay(this))
         map.invalidate()
     }
 

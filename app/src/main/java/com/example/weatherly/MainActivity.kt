@@ -25,6 +25,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.example.weatherly.BuildConfig
 
 class MainActivity : AppCompatActivity() {
 
@@ -36,7 +37,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var mainLayout: ConstraintLayout
     private lateinit var btnAddToHistory: MaterialButton
 
-    private val apiKey = "8beded1cb9ef6b562666b4ed3b81f1a5"
+    private val apiKey = BuildConfig.OPENWEATHER_API_KEY
 
     // Ultimi dati scaricati (non ancora salvati)
     private var lastCity: String? = null
